@@ -1,0 +1,6 @@
+# CardioSonic — FastAPI ML server dependencies
+# Install: pip install -r app/api/requirements.txt
+
+fastapi>=0.110,<0.120
+uvicorn[standard]>=0.29,<0.32
+python-multipart>=0.0.9,<0.0.12

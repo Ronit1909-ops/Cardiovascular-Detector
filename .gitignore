@@ -1,0 +1,51 @@
+# ── Secrets & environment ─────────────────────────────────────
+.env
+.env.local
+.env.*
+!.env.example
+
+# ── Python virtual environment ────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+
+# ── Trained model artifacts (large binaries) ──────────────────
+# Store these in Google Drive / DVC / Git LFS — not in git
+models/**/*.keras
+models/**/*.h5
+models/**/*.pkl
+models/**/*.joblib
+models/**/*.pt
+models/**/*.pth
+
+# ── Uploaded audio files (user data / privacy) ───────────────
+uploads/
+tmp/
+*.tmp
+
+# ── Node / Next.js ────────────────────────────────────────────
+.next/
+node_modules/
+
+# ── PHP logs ─────────────────────────────────────────────────
+*.log
+
+# ── OS & editor ───────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*~
+
+# ── Jupyter ───────────────────────────────────────────────────
+.ipynb_checkpoints/
