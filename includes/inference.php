@@ -4,7 +4,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/config.php';
 
 /**
- * Run ANN multiclass inference on the uploaded audio file.
+ * Run stacking ensemble inference on the uploaded audio file.
  *
  * Strategy:
  *   1. If FASTAPI_URL is set in .env → forward audio via cURL to FastAPI /predict
@@ -90,20 +90,16 @@ function _predict_via_fastapi(string $endpoint, string $audioPath, string $origi
 // ─── Subprocess transport ─────────────────────────────────────────────────────
 function _predict_via_subprocess(string $audioPath, string $originalName, int $sizeBytes): array
 {
-    $script    = base_path('scripts/predict_heartbeat.py');
-    $annModel  = env_value('ANN_MODEL_PATH',  base_path('models/ann/final_ann_multiclass.keras'))
-              ?? base_path('models/ann/final_ann_multiclass.keras');
-    $annBundle = env_value('ANN_BUNDLE_PATH', base_path('models/ann/ann_multiclass_bundle.pkl'))
-              ?? base_path('models/ann/ann_multiclass_bundle.pkl');
+    $transferBundle = env_value('TRANSFER_BUNDLE_PATH', base_path('models/transfer/transfer_bundle.pkl'))
+              ?? base_path('models/transfer/transfer_bundle.pkl');
 
     $args = [
         python_command(),
         $script,
         $audioPath,
-        '--filename',   $originalName,
-        '--size-bytes', (string)$sizeBytes,
-        '--ann-model',  $annModel,
-        '--ann-bundle', $annBundle,
+        '--filename',        $originalName,
+        '--size-bytes',      (string)$sizeBytes,
+        '--transfer-bundle', $transferBundle,
     ];
 
     $command        = implode(' ', array_map('escapeshellarg', $args));

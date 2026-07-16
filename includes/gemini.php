@@ -84,8 +84,8 @@ RULES (must follow exactly):
 
 SCREENING CONTEXT:
 - Application: CardioSonic AI heart sound detector
-- Model: ANN with transfer learning + ensemble (Experiment 1, multiclass, 74% training accuracy)
-- Feature set: 340 statistical audio features (MFCC, chroma, spectral contrast, tonnetz, ZCR, RMS)
+- Model: Stacking ensemble (XGBoost x 2 -> LogisticRegression, 74.77% CV accuracy)
+- Feature set: Dual-branch (340 statistical features + 1024-dim YAMNet deep audio embeddings)
 - Inference latency: {$latencyMs}ms
 
 PREDICTION RESULTS:
